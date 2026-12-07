@@ -1,18 +1,19 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Helvetica, Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
 
-  --color-ink: #1c1c1e;
-  --color-muted: #6b6b73;
-  --color-bg: #fafaf8;
-  --color-surface: #f2f2ef;
-  --color-line: #e4e4df;
-  --color-line-strong: #c9c9c2;
-  --color-accent: #3b4fd8;
-  --color-accent-soft: #eef0fc;
+  /* Papier blanc froid, encre bleu-noir, un bleu cobalt pour les détails */
+  --color-ink: #13161c;
+  --color-muted: #5f636b;
+  --color-bg: #f4f5f2;
+  --color-surface: #e8eae5;
+  --color-line: #d6d9d3;
+  --color-line-strong: #a9aea6;
+  --color-accent: #2f46c4;
+  --color-accent-soft: #e1e5f7;
+  --color-night: #13161c;
 }
 
 @layer base {
@@ -21,18 +22,54 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-
   body {
     @apply bg-bg font-sans text-ink;
+    font-size: 16.5px;
+    overflow-x: clip;
   }
-
   ::selection {
-    @apply bg-accent-soft text-ink;
+    @apply bg-accent text-white;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    font-optical-sizing: auto;
   }
+  .label {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .ulink {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+  }
+  .ulink:hover {
+    text-decoration-color: currentColor;
+  }
+  /* Bande pleine largeur dans le conteneur centré */
+  .bleed {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
